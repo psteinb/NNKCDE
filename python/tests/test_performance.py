@@ -4,7 +4,7 @@ import pytest
 
 def cde_loss(cdes, z_grid, true_z):
     n_obs, _ = cdes.shape
-    term1 = np.mean(np.trapz(cdes ** 2, z_grid))
+    term1 = np.mean(np.trapezoid(cdes ** 2, z_grid))
     nns = [np.argmin(np.abs(z_grid - true_z[ii])) for ii in range(n_obs)]
     term2 = np.mean(cdes[range(n_obs), nns])
     return term1 - 2 * term2
