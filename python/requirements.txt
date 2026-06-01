@@ -1,4 +1,5 @@
 pytest
 numpy
 scipy
-sklearn
+scikit-learn
+statsmodels
